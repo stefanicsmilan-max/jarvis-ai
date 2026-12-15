@@ -8,211 +8,261 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#050b16">
+<meta name="theme-color" content="#030817">
 
-<title>J.A.R.V.I.S.</title>
+<title>J.A.R.V.I.S. | Personal AI</title>
 
 <style>
 
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
+body{
 
-  margin: 0;
+ margin:0;
 
-  background: #050b16;
+ min-height:100vh;
 
-  color: #d8f4ff;
+ background:radial-gradient(ellipse at center,#102b49 0%,#050e20 48%,#020611 100%);
 
-  font-family: Arial, sans-serif;
+ color:#dff8ff;
 
-  text-align: center;
+ font-family:Arial,sans-serif;
 
-  min-height: 100vh;
+ display:flex;
 
-}
+ justify-content:center;
 
-header {
-
-  padding: 28px 10px 8px;
-
-  letter-spacing: 5px;
-
-  color: #48cfff;
-
-  font-size: 25px;
-
-  text-shadow: 0 0 15px #008cff;
+ padding:24px 14px;
 
 }
 
-.status {
+.app{width:100%;max-width:560px;text-align:center}
 
-  color: #58bfe9;
+.header{margin-top:12px}
 
-  font-size: 12px;
+h1{
 
-  letter-spacing: 3px;
+ font-size:32px;
 
-  margin: 12px;
+ letter-spacing:10px;
 
-}
+ color:#65dcff;
 
-.orb {
+ text-shadow:0 0 20px #159bdc;
 
-  width: 205px;
-
-  height: 205px;
-
-  border-radius: 50%;
-
-  margin: 45px auto 30px;
-
-  border: 2px solid #35caff;
-
-  box-shadow: 0 0 20px #007bff,
-
-              inset 0 0 25px #007bff;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  animation: pulse 3s infinite;
+ margin-bottom:8px;
 
 }
 
-.orb-inner {
+.subtitle{font-size:10px;letter-spacing:4px;color:#75b9d5}
 
-  width: 145px;
+.status{
 
-  height: 145px;
+ margin:22px auto 0;
 
-  border-radius: 50%;
+ color:#59e8c0;
 
-  border: 3px solid #73e5ff;
+ font-size:11px;
 
-  box-shadow: 0 0 25px #00aaff;
-
-  background: radial-gradient(circle, #164b78, #061326);
+ letter-spacing:3px;
 
 }
 
-@keyframes pulse {
+.orb-area{
 
-  50% { transform: scale(1.06);
+ height:270px;
 
-        box-shadow: 0 0 40px #00aaff,
+ display:flex;
 
-        inset 0 0 35px #007bff; }
+ justify-content:center;
 
-}
-
-.chat {
-
-  margin: 25px 18px;
-
-  padding: 15px;
-
-  height: 190px;
-
-  overflow-y: auto;
-
-  border: 1px solid #17618a;
-
-  border-radius: 12px;
-
-  text-align: left;
-
-  background: #081426;
+ align-items:center;
 
 }
 
-.message {
+.orb{
 
-  margin: 10px 0;
+ width:185px;height:185px;
 
-  line-height: 1.5;
+ border-radius:50%;
 
-}
+ position:relative;
 
-.jarvis { color: #53d5ff; }
+ background:radial-gradient(circle at 35% 30%,#b4f7ff 0%,#42bce9 8%,#12659e 28%,#071c3b 62%,#020817 75%);
 
-.user { color: white; }
+ border:2px solid #61dfff;
 
-.controls {
+ box-shadow:0 0 25px #0e9edb,0 0 65px #0872ae,inset 0 0 30px #43caff;
 
-  display: flex;
-
-  gap: 8px;
-
-  margin: 15px;
+ animation:glow 3s ease-in-out infinite;
 
 }
 
-input {
+.orb:before,.orb:after{
 
-  min-width: 0;
+ content:"";
 
-  flex: 1;
+ position:absolute;
 
-  padding: 14px;
+ inset:-17px;
 
-  border-radius: 9px;
+ border:1px solid #3ccaff;
 
-  border: 1px solid #258cbb;
+ border-radius:50%;
 
-  background: #0c1c30;
+ opacity:.65;
 
-  color: white;
-
-  font-size: 15px;
+ transform:rotateX(65deg);
 
 }
 
-button {
+.orb:after{
 
-  padding: 13px;
+ inset:-29px;
 
-  border: 1px solid #38caff;
+ transform:rotateY(65deg);
 
-  border-radius: 9px;
-
-  background: #07375b;
-
-  color: white;
-
-  font-size: 15px;
+ opacity:.35;
 
 }
 
-button:active { background: #0876a8; }
+@keyframes glow{
 
-#mic {
-
-  display: block;
-
-  margin: 15px auto 35px;
-
-  width: 65px;
-
-  height: 55px;
-
-  font-size: 24px;
+ 50%{transform:scale(1.055);box-shadow:0 0 45px #27caff,0 0 90px #0872ae,inset 0 0 45px #43caff}
 
 }
 
-footer {
+.orb.listening{animation:listen .7s infinite alternate}
 
-  color: #397b9c;
+@keyframes listen{to{transform:scale(1.13);filter:brightness(1.5)}}
 
-  font-size: 11px;
+.panel{
 
-  letter-spacing: 3px;
+ border:1px solid #15547b;
 
-  padding: 20px;
+ border-radius:15px;
+
+ background:rgba(3,14,30,.82);
+
+ padding:16px;
+
+ box-shadow:0 0 25px #062d4b;
+
+}
+
+.panel-title{
+
+ font-size:11px;
+
+ letter-spacing:3px;
+
+ color:#6bcfff;
+
+ margin-bottom:13px;
+
+}
+
+#chat{
+
+ height:230px;
+
+ overflow-y:auto;
+
+ text-align:left;
+
+ padding:8px;
+
+}
+
+.message{
+
+ font-size:14px;
+
+ line-height:1.55;
+
+ margin:12px 0;
+
+ overflow-wrap:anywhere;
+
+}
+
+.user{color:#fff}
+
+.jarvis{color:#65dfff}
+
+.controls{
+
+ display:flex;
+
+ gap:8px;
+
+ margin-top:14px;
+
+}
+
+input{
+
+ flex:1;
+
+ min-width:0;
+
+ background:#081a30;
+
+ border:1px solid #23668d;
+
+ border-radius:9px;
+
+ padding:13px;
+
+ color:white;
+
+ font-size:15px;
+
+ outline:none;
+
+}
+
+button{
+
+ background:linear-gradient(135deg,#087cae,#07517f);
+
+ border:1px solid #36bce9;
+
+ color:white;
+
+ padding:12px 15px;
+
+ border-radius:9px;
+
+ font-size:13px;
+
+ cursor:pointer;
+
+}
+
+button:active{filter:brightness(1.4)}
+
+#mic{
+
+ width:100%;
+
+ margin-top:10px;
+
+ padding:15px;
+
+ letter-spacing:2px;
+
+}
+
+.footer{
+
+ color:#527e99;
+
+ font-size:10px;
+
+ letter-spacing:2px;
+
+ margin-top:22px;
 
 }
 
@@ -222,190 +272,234 @@ footer {
 
 <body>
 
-<header>J.A.R.V.I.S.</header>
+<div class="app">
 
-<div class="status" id="status">SYSTEM ONLINE</div>
+<div class="header">
 
-<div class="orb">
+<h1>J.A.R.V.I.S.</h1>
 
-  <div class="orb-inner"></div>
+<div class="subtitle">PERSONAL ARTIFICIAL INTELLIGENCE</div>
 
 </div>
 
-<div class="chat" id="chat">
+<div class="status" id="status">● ALL SYSTEMS ONLINE</div>
 
-  <div class="message jarvis">
+<div class="orb-area">
 
-    J.A.R.V.I.S.: Jó napot! A rendszer készen áll.
+<div class="orb" id="orb"></div>
 
-    Miben segíthetek?
+</div>
 
-  </div>
+<div class="panel">
+
+<div class="panel-title">COMMUNICATION INTERFACE</div>
+
+<div id="chat">
+
+<div class="message jarvis">
+
+JARVIS: Jó napot kívánok! A rendszer működik. Miben segíthetek?
+
+</div>
 
 </div>
 
 <div class="controls">
 
-  <input id="input" placeholder="Írj Jarvisnak..." />
+<input id="input" type="text" placeholder="Üzenet Jarvisnak...">
 
-  <button onclick="sendMessage()">Küldés</button>
+<button onclick="sendMessage()">KÜLDÉS</button>
 
 </div>
 
-<button id="mic" onclick="listen()">🎙️</button>
+<button id="mic" onclick="listen()">🎙 HANGVEZÉRLÉS INDÍTÁSA</button>
 
-<footer>PERSONAL AI ASSISTANT</footer>
+</div>
+
+<div class="footer">JARVIS SYSTEM • VERSION 2.0</div>
+
+</div>
 
 <script>
 
-const chat = document.getElementById("chat");
+const chat=document.getElementById("chat");
 
-const input = document.getElementById("input");
+const input=document.getElementById("input");
 
-const statusText = document.getElementById("status");
+const orb=document.getElementById("orb");
 
-function addMessage(name, text, type) {
+const statusText=document.getElementById("status");
 
-  const div = document.createElement("div");
+function addMessage(text,type){
 
-  div.className = "message " + type;
+ const div=document.createElement("div");
 
-  div.textContent = name + ": " + text;
+ div.className="message "+type;
 
-  chat.appendChild(div);
+ div.textContent=(type==="user"?"TE: ":"JARVIS: ")+text;
 
-  chat.scrollTop = chat.scrollHeight;
+ chat.appendChild(div);
 
-}
-
-function speak(text) {
-
-  if (!("speechSynthesis" in window)) return;
-
-  speechSynthesis.cancel();
-
-  const voice = new SpeechSynthesisUtterance(text);
-
-  voice.lang = "hu-HU";
-
-  voice.rate = 0.9;
-
-  speechSynthesis.speak(voice);
+ chat.scrollTop=chat.scrollHeight;
 
 }
 
-function answer(text) {
+function speak(text){
 
-  addMessage("J.A.R.V.I.S.", text, "jarvis");
+ if(!("speechSynthesis" in window))return;
 
-  speak(text);
+ speechSynthesis.cancel();
 
-}
+ const utterance=new SpeechSynthesisUtterance(text);
 
-function sendMessage() {
+ utterance.lang="hu-HU";
 
-  const text = input.value.trim();
+ utterance.rate=0.88;
 
-  if (!text) return;
+ utterance.pitch=0.85;
 
-  addMessage("TE", text, "user");
+ utterance.volume=1;
 
-  input.value = "";
+ const voices=speechSynthesis.getVoices();
 
-  const q = text.toLowerCase();
+ const voice=voices.find(v=>v.lang.toLowerCase().startsWith("hu"));
 
-  let reply;
+ if(voice)utterance.voice=voice;
 
-  if (q.includes("szia") || q.includes("helló")) {
-
-    reply = "Üdvözlöm! Miben segíthetek?";
-
-  } else if (q.includes("idő") && q.includes("mennyi")) {
-
-    reply = "A pontos idő: " +
-
-      new Date().toLocaleTimeString("hu-HU",
-
-      {hour:"2-digit", minute:"2-digit"});
-
-  } else if (q.includes("dátum") || q.includes("mai nap")) {
-
-    reply = "A mai dátum: " +
-
-      new Date().toLocaleDateString("hu-HU");
-
-  } else if (q.includes("neved")) {
-
-    reply = "A nevem J.A.R.V.I.S. Az Ön személyes asszisztense.";
-
-  } else if (q.includes("köszönöm")) {
-
-    reply = "Szívesen. Bármikor rendelkezésére állok.";
-
-  } else {
-
-    reply = "Értettem. Jelenleg az alapverzió működik. A fejlettebb mesterséges intelligenciát később kapcsoljuk hozzá.";
-
-  }
-
-  setTimeout(() => answer(reply), 400);
+ speechSynthesis.speak(utterance);
 
 }
 
-function listen() {
+function answer(text){
 
-  const SpeechRecognition =
+ addMessage(text,"jarvis");
 
-    window.SpeechRecognition ||
-
-    window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-
-    answer("A hangfelismerés ezen a böngészőn nem támogatott. Kérem, írja be az utasítást.");
-
-    return;
-
-  }
-
-  const recognition = new SpeechRecognition();
-
-  recognition.lang = "hu-HU";
-
-  recognition.onstart = () => {
-
-    statusText.textContent = "LISTENING...";
-
-  };
-
-  recognition.onend = () => {
-
-    statusText.textContent = "SYSTEM ONLINE";
-
-  };
-
-  recognition.onresult = (event) => {
-
-    input.value = event.results[0][0].transcript;
-
-    sendMessage();
-
-  };
-
-  recognition.onerror = () => {
-
-    statusText.textContent = "SYSTEM ONLINE";
-
-  };
-
-  recognition.start();
+ speak(text);
 
 }
 
-input.addEventListener("keydown", (e) => {
+function sendMessage(){
 
-  if (e.key === "Enter") sendMessage();});
+ const text=input.value.trim();
 
-</script></body>
+ if(!text)return;
+
+ addMessage(text,"user");
+
+ input.value="";
+
+ const t=text.toLowerCase();
+
+ let reply="Ezt a funkciót még nem tanították meg nekem. A valódi mesterséges intelligencia később kapcsolható be.";
+
+ if(t.includes("szia")||t.includes("helló"))
+
+ reply="Üdvözlöm! Jó újra kapcsolatba lépni Önnel.";
+
+ else if(t.includes("hogy vagy"))
+
+ reply="Köszönöm, minden rendszerem megfelelően működik.";
+
+ else if(t.includes("ki vagy"))
+
+ reply="J.A.R.V.I.S. vagyok. Az Ön személyes digitális asszisztense.";
+
+ else if(t.includes("neved"))
+
+ reply="A nevem JARVIS. Miben lehetek szolgálatára?";
+
+ else if(t.includes("idő"))
+
+ reply="A pontos idő jelenleg "+new Date().toLocaleTimeString("hu-HU");
+
+ else if(t.includes("dátum")||t.includes("hányadika"))
+
+ reply="A mai dátum "+new Date().toLocaleDateString("hu-HU");
+
+ else if(t.includes("köszönöm"))
+
+ reply="Nagyon szívesen. Mindig rendelkezésére állok.";
+
+ else if(t.includes("mit tudsz"))
+
+ reply="Jelenleg alapvető parancsokat, időt és dátumot tudok kezelni. A következő fejlesztés a valódi mesterséges intelligencia lesz.";
+
+ else if(t.includes("viszlát"))
+
+ reply="Viszontlátásra! Várom a következő parancsát.";
+
+ setTimeout(()=>answer(reply),350);
+
+}
+
+input.addEventListener("keydown",e=>{
+
+ if(e.key==="Enter")sendMessage();
+
+});
+
+function listen(){
+
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!Recognition){
+
+ answer("A böngésző nem támogatja a hangfelismerést.");
+
+ return;
+
+ }
+
+ const recognition=new Recognition();
+
+ recognition.lang="hu-HU";
+
+ recognition.interimResults=false;
+
+ recognition.continuous=false;
+
+ recognition.onstart=()=>{
+
+ orb.classList.add("listening");
+
+ statusText.textContent="● LISTENING...";
+
+ };
+
+ recognition.onresult=e=>{
+
+ input.value=e.results[0][0].transcript;
+
+ sendMessage();
+
+ };
+
+ recognition.onerror=()=>{
+
+ answer("Nem sikerült felismernem a parancsot. Próbálja újra.");
+
+ };
+
+ recognition.onend=()=>{
+
+ orb.classList.remove("listening");
+
+ statusText.textContent="● ALL SYSTEMS ONLINE";
+
+ };
+
+ recognition.start();
+
+}
+
+if("speechSynthesis" in window){
+
+ speechSynthesis.getVoices();
+
+}
+
+</script>
+
+</body>
 
 </html>
